@@ -12,22 +12,38 @@ fun VocaScreen() {
     var inputCategory by remember { mutableStateOf<String?>(null) } // 입력할 때 선택한 카테고리
     var viewCategory by remember { mutableStateOf<String?>(null) } // S-02에서 보고 있는 카테고리
     var showRecord by remember { mutableStateOf(false) } // true면 S-02 화면
-    var editingWord by remember { mutableStateOf<StudyWord?>(null) } // 수정 중인 단어 (null이면 수정 화면 아님)
+    var editingWord by remember { mutableStateOf<StudyWord?>(null) } // 수정 중인 단어
+    var flashMode by remember { mutableStateOf<Boolean?>(null) } // 플래시카드 모드 (null=안 함, false=순서, true=랜덤)
     var english by remember { mutableStateOf("") } // 영어 입력값
     var korean by remember { mutableStateOf("") } // 뜻 입력값
     var showError by remember { mutableStateOf(false) } // 빈칸 에러 표시 여부
 
-    BackHandler(enabled = showRecord || editingWord != null) { // 입력 화면이 아닐 때만 뒤로가기 가로챔
-        if (editingWord != null) { // 수정 화면이면
-            editingWord = null // 수정 화면 닫기 (S-02로)
+    BackHandler(enabled = showRecord || editingWord != null || flashMode != null) { // 입력 화면이 아닐 때 뒤로가기 가로챔
+        if (flashMode != null) { // 플래시카드 중이면
+            flashMode = null // 닫고 S-02로
+        } else if (editingWord != null) { // 수정 화면이면
+            editingWord = null // 닫고 S-02로
         } else { // S-02면
             showRecord = false // S-01로
         }
     }
 
     val editing = editingWord // 수정 중 단어를 안전하게 복사
+    val flash = flashMode // 플래시카드 모드를 안전하게 복사
 
-    if (editing != null) { // 수정 화면
+    if (flash != null) { // 플래시카드 화면
+        FlashCardScreen(
+            words = words.filter { it.category == viewCategory }, // 보고 있던 카테고리의 단어들
+            random = flash, // 랜덤 여부
+            onMark = { w, known -> // 안다/모른다 기록
+                val index = words.indexOfFirst { it.id == w.id } // 위치 찾기
+                if (index != -1) { // 찾았다면
+                    words[index] = words[index].copy(isKnown = known) // 안다 여부 저장
+                }
+            },
+            onClose = { flashMode = null } // 닫기 → S-02
+        )
+    } else if (editing != null) { // 수정 화면
         EditScreen(
             word = editing, // 수정할 단어
             categories = categories, // 카테고리 목록
@@ -46,7 +62,8 @@ fun VocaScreen() {
             words = words.filter { it.category == viewCategory }, // 그 카테고리 단어만
             onBack = { showRecord = false }, // 뒤로 → S-01
             onEdit = { w -> editingWord = w }, // 수정 버튼 → 수정 화면
-            onDelete = { w -> words.remove(w) } // 삭제 확정 → 목록에서 제거
+            onDelete = { w -> words.remove(w) }, // 삭제 확정 → 목록에서 제거
+            onStartFlash = { random -> flashMode = random } // 플래시카드 시작
         )
     } else { // S-01 단어 입력 화면
         InputScreen(
@@ -55,7 +72,7 @@ fun VocaScreen() {
             inputCategory = inputCategory, // 입력용 선택 카테고리
             english = english, // 영어 입력값
             korean = korean, // 뜻 입력값
-            isEditing = false, // 입력 화면은 이제 추가 전용
+            isEditing = false, // 입력 화면은 추가 전용
             showError = showError, // 에러 표시 여부
             onAddCategory = { name -> // 카테고리 추가 요청
                 val trimmed = name.trim() // 공백 제거
