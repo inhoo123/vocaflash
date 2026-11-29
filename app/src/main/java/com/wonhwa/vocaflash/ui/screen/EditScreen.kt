@@ -8,10 +8,11 @@ import androidx.compose.runtime.* // remember, mutableStateOf
 import androidx.compose.ui.Modifier // 꾸미기 도구
 import androidx.compose.ui.res.dimensionResource // dimens.xml 읽기
 import androidx.compose.ui.res.stringResource // strings.xml 읽기
+import androidx.compose.ui.tooling.preview.Preview
 import com.wonhwa.vocaflash.R // 리소스 모음 R
 import com.wonhwa.vocaflash.data.StudyWord // 단어 데이터 클래스
-import com.wonhwa.vocaflash.ui.componet.CategoryChips // 카테고리 칩
-import com.wonhwa.vocaflash.ui.componet.spResource // sp 도우미
+import com.wonhwa.vocaflash.ui.component.spResource
+import com.wonhwa.vocaflash.ui.component.CategoryChips // 카테고리 칩
 
 @OptIn(ExperimentalMaterial3Api::class) // TopAppBar 실험용 API 표시
 @Composable // 단어 수정 화면
@@ -92,5 +93,22 @@ fun EditScreen(
                 Text(stringResource(R.string.btn_save_edit), fontSize = spResource(R.dimen.text_body)) // 글자
             }
         }
+    }
+}
+@Preview(showBackground = true, name = "단어 수정 화면")
+@Composable
+fun EditScreenPreview() {
+    MaterialTheme {
+        EditScreen(
+            word = StudyWord(
+                id = 1,
+                category = "토익",
+                word = "Apple",
+                meaning = "사과"
+            ),
+            categories = listOf("토익", "일상", "비즈니스", "여행"),
+            onSave = {},
+            onBack = {}
+        )
     }
 }
