@@ -1,3 +1,58 @@
 <resources>
-    <string name="app_name">vocaflash</string>
+    <!-- 앱 이름: 기존 줄 그대로 두기 -->
+    <string name="app_name">VocaFlash</string>
+
+    <!-- 공통 -->
+    <string name="top_title">VocaFlash 단어장</string>
+    <string name="uncategorized">미분류</string>
+    <string name="btn_save">저장</string>
+    <string name="btn_save_edit">수정 저장</string>
+    <string name="btn_cancel">취소</string>
+    <string name="btn_edit">수정</string>
+    <string name="btn_delete">삭제</string>
+    <string name="btn_add">추가</string>
+    <string name="btn_back">← 뒤로</string>
+    <string name="btn_cancel_arrow">← 취소</string>
+
+    <!-- 입력 화면 / 카테고리 -->
+    <string name="category_new_label">새 카테고리 (예: 토익)</string>
+    <string name="category_error">카테고리 이름이 비었거나 이미 있어요.</string>
+    <string name="select_category">저장할 카테고리 선택</string>
+    <string name="category_list_title">카테고리 목록 (눌러서 단어 보기)</string>
+    <string name="word_count_arow">%1$d개 &gt;</string>
+    <string name="label_category">카테고리</string>
+    <!-- ??-->
+    <string name="word_count_arrow">%1$d개 ›</string>
+
+    <!-- 단어 입력 폼 / 목록 -->
+    <string name="word_form_add_title">새 단어 추가</string>
+    <string name="word_form_edit_title">단어 수정 중</string>
+    <string name="label_english">영어 단어</string>
+    <string name="label_korean">한국어 뜻</string>
+    <string name="error_word">단어를 입력해 주세요</string>
+    <string name="error_meaning">뜻을 입력해 주세요</string>
+    <string name="empty_words">등록된 단어가 없습니다</string>
+    <string name="list_title">%1$s (%2$d개)</string>
+
+
+    <!-- 수정 화면 / 삭제 창 -->
+    <string name="edit_title">단어 수정</string>
+    <string name="delete_dialog_title">삭제할까요?</string>
+    <string name="delete_dialog_message">\"%1$s\" 단어를 삭제합니다.</string>
+
+    <!-- 플래시카드 -->
+    <string name="btn_study_order">순서대로 학습</string>
+    <string name="btn_study_random">랜덤 학습</string>
+    <string name="flash_progress">카드 %1$d / %2$d</string>
+    <string name="flash_result_title">학습 결과</string>
+    <string name="btn_end">종료</string>
+    <string name="btn_to_list_arrow">← 목록</string>
+    <string name="btn_to_list">목록으로</string>
+    <string name="known_count">아는 단어: %1$d개</string>
+    <string name="unknown_count">모르는 단어: %1$d개</string>
+    <string name="known_badge">✓ 아는 단어</string>
+    <string name="hint_show_meaning">(눌러서 뜻 보기)</string>
+    <string name="hint_show_word">(눌러서 단어 보기)</string>
+    <string name="btn_unknown">X ✗</string>
+    <string name="btn_known">O ✓</string>
 </resources>
